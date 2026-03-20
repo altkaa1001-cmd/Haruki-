@@ -1,0 +1,36 @@
+```python
+import random
+import os
+import time
+
+# Get terminal size
+width = os.get_terminal_size().columns
+
+# Create drops
+drops = [0 for _ in range(width)]
+
+chars = "abcdefghijklmnopqrstuvwxyz0123456789@#$%^&*"
+
+try:
+    while True:
+        print("\033[1;32m", end="")  # green color
+
+        for i in range(width):
+            if drops[i] == 0 and random.random() > 0.98:
+                drops[i] = 1
+
+            if drops[i] > 0:
+                print(random.choice(chars), end="")
+                drops[i] += 1
+
+                if drops[i] > random.randint(5, 20):
+                    drops[i] = 0
+            else:
+                print(" ", end="")
+
+        print()
+        time.sleep(0.05)
+
+except KeyboardInterrupt:
+    print("\nStopped.")
+```
